@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "commodity": "देसी चना (Desi Chana)",
+    "minPrice": 5400,
+    "maxPrice": 5780,
+    "modalPrice": 5625,
+    "prevDayChangePct": 1.42,
+    "gradeNote": "सुपर माल / Super",
+    "buyingBand": "₹5,400 – ₹5,700",
+    "recommendation": "STRONG BUY",
+    "lastUpdated": "2026-12-21T10:42:00+05:30"
+  },
+  {
+    "id": 2,
+    "commodity": "सोयाबीन (Soybean)",
+    "minPrice": 4380,
+    "maxPrice": 4710,
+    "modalPrice": 4560,
+    "prevDayChangePct": 0.86,
+    "gradeNote": "मिडियम / Medium",
+    "buyingBand": "₹4,250 – ₹4,600",
+    "recommendation": "STRONG BUY",
+    "lastUpdated": "2026-12-21T10:40:00+05:30"
+  },
+  {
+    "id": 3,
+    "commodity": "गेहूं (Wheat)",
+    "minPrice": 2520,
+    "maxPrice": 2780,
+    "modalPrice": 2660,
+    "prevDayChangePct": 0,
+    "gradeNote": "लोकवन / Lokwan",
+    "buyingBand": "₹2,500 – ₹2,720",
+    "recommendation": "HOLD",
+    "lastUpdated": "2026-12-21T10:38:00+05:30"
+  },
+  {
+    "id": 4,
+    "commodity": "लहसुन (Garlic)",
+    "minPrice": 4800,
+    "maxPrice": 12400,
+    "modalPrice": 8250,
+    "prevDayChangePct": 2.18,
+    "gradeNote": "सुपर माल / Super",
+    "buyingBand": "₹7,200 – ₹9,000",
+    "recommendation": "WATCH",
+    "lastUpdated": "2026-12-21T10:36:00+05:30"
+  },
+  {
+    "id": 5,
+    "commodity": "मक्का (Maize)",
+    "minPrice": 2180,
+    "maxPrice": 2460,
+    "modalPrice": 2320,
+    "prevDayChangePct": -0.64,
+    "gradeNote": "एवरेज / Avg",
+    "buyingBand": "₹2,200 – ₹2,420",
+    "recommendation": "HOLD",
+    "lastUpdated": "2026-12-21T10:33:00+05:30"
+  },
+  {
+    "id": 6,
+    "commodity": "मसूर (Lentil)",
+    "minPrice": 6120,
+    "maxPrice": 6540,
+    "modalPrice": 6380,
+    "prevDayChangePct": -1.12,
+    "gradeNote": "मिडियम / Medium",
+    "buyingBand": "₹6,250 – ₹6,550",
+    "recommendation": "SELL",
+    "lastUpdated": "2026-12-21T10:31:00+05:30"
+  },
+  {
+    "id": 7,
+    "commodity": "धनिया (Coriander)",
+    "minPrice": 5850,
+    "maxPrice": 6420,
+    "modalPrice": 6180,
+    "prevDayChangePct": 0.34,
+    "gradeNote": "ईगल / Eagle",
+    "buyingBand": "₹5,800 – ₹6,300",
+    "recommendation": "WATCH",
+    "lastUpdated": "2026-12-21T10:28:00+05:30"
+  },
+  {
+    "id": 8,
+    "commodity": "अश्वगंधा (Ashwagandha)",
+    "minPrice": 11200,
+    "maxPrice": 14800,
+    "modalPrice": 13100,
+    "prevDayChangePct": -0.28,
+    "gradeNote": "क्लीन / Clean",
+    "buyingBand": "₹12,000 – ₹13,500",
+    "recommendation": "HOLD",
+    "lastUpdated": "2026-12-21T10:25:00+05:30"
+  }
+]

@@ -1,0 +1,29 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="site-shell" [class.accessibility-mode]="highContrast()">
+  <header class="topbar">
+    <a class="brand" routerLink="/" aria-label="Neemuch Mandi rates home">
+      <span class="brand-mark"><mat-icon>storefront</mat-icon></span>
+      <span class="brand-name">किसान मित्र</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Mandi Rates</a>
+      <a mat-button routerLink="/updates" routerLinkActive="active">Updates</a>
+      <a mat-button routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+    <div class="header-tools">
+      <span class="topbar-note"><span class="online-dot"></span> Neemuch Mandi</span>
+      <button
+        mat-icon-button
+        class="accessibility-toggle"
+        type="button"
+        (click)="toggleAccessibility()"
+        [attr.aria-pressed]="highContrast()"
+        [attr.aria-label]="highContrast() ? 'Turn off high contrast' : 'Turn on high contrast'"
+        title="Toggle high contrast">
+        <mat-icon>accessibility_new</mat-icon>
+      </button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1"><router-outlet /></main>
+  <footer class="site-footer"><span>किसान मित्र</span><span>नीमच मंडी दैनिक भाव</span></footer>
+</div>

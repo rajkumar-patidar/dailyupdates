@@ -1,0 +1,50 @@
+<div class="home-page">
+  <section class="home-intro" aria-labelledby="home-title">
+    <div>
+      <p class="eyebrow"><span class="signal-dot"></span> Team space <span aria-hidden="true">/</span> {{ dateLabel }}</p>
+      <h1 id="home-title">Less status chasing.<br><span>More shared momentum.</span></h1>
+      <p class="intro-copy">A calm home for the work in motion: quick updates, visible progress, and the context everyone needs to keep moving.</p>
+      <a mat-flat-button class="intro-link" routerLink="/about">About this space <mat-icon>arrow_forward</mat-icon></a>
+    </div>
+    <mat-card class="pulse-card">
+      <div class="widget-top"><span class="widget-label">Weekly pulse</span><span class="pulse-icon"><mat-icon>show_chart</mat-icon></span></div>
+      <p class="pulse-number">68%</p>
+      <p class="pulse-caption">of this week's priorities are moving</p>
+      <mat-progress-bar mode="determinate" value="68" aria-label="68 percent of weekly priorities are moving"></mat-progress-bar>
+      <div class="pulse-label"><span>On track together</span><strong>+12% this week</strong></div>
+    </mat-card>
+  </section>
+
+  <section class="updates-section" aria-labelledby="updates-title">
+    <div class="section-heading"><div><h2 id="updates-title">Latest updates</h2><p>Small steps, made visible.</p></div><span class="widget-label">{{ updates().length }} fresh notes</span></div>
+    <div class="feed-layout">
+      <div class="updates-panel" aria-live="polite">
+        @for (update of updates(); track update.title) {
+          <article class="update-row">
+            <span class="update-icon"><mat-icon>{{ update.icon }}</mat-icon></span>
+            <div class="update-content">
+              <div class="update-topline"><span class="update-category">{{ update.category }}</span><span class="update-time">{{ update.publishedAt }}</span></div>
+              <h3>{{ update.title }}</h3><p>{{ update.summary }}</p>
+            </div>
+            <span class="update-author">{{ update.author }}</span>
+          </article>
+        }
+      </div>
+      <aside class="focus-panel" aria-label="Team focus">
+        <div class="widget-top"><span class="widget-label">The focus</span><mat-icon aria-hidden="true">north_east</mat-icon></div>
+        <h3>One clear next step.</h3>
+        <p>Keep the important work visible. Share what changed, what is next, and where a teammate can help.</p>
+        <div class="focus-stat"><strong>3</strong><span>updates shared today</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="features-block" aria-labelledby="features-title">
+    <h2 id="features-title" class="features-heading">A better rhythm for everyday work</h2>
+    <div class="feature-grid">
+      <article class="feature-item"><span class="feature-symbol"><mat-icon>dynamic_feed</mat-icon></span><div><h3>Quick team updates</h3><p>Share progress and blockers in a readable feed, without another meeting.</p></div></article>
+      <article class="feature-item"><span class="feature-symbol"><mat-icon>monitoring</mat-icon></span><div><h3>Progress at a glance</h3><p>Lightweight widgets make the week's momentum easy to spot.</p></div></article>
+      <article class="feature-item"><span class="feature-symbol"><mat-icon>bookmark_added</mat-icon></span><div><h3>Context that sticks</h3><p>Keep decisions and next steps close to the updates they belong to.</p></div></article>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,6 @@
+:host { display: block; }
+.update-row { animation: rise-in 420ms ease both; }
+.update-row:nth-child(2) { animation-delay: 70ms; }
+.update-row:nth-child(3) { animation-delay: 140ms; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .update-row { animation: none; } }
