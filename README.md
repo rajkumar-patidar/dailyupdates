@@ -41,11 +41,7 @@ The root `render.yaml` configures one Docker web service. In Render, create a Bl
 
 
 
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m api.app
 
-The API should be available at `http://localhost:10000/api/mandi-rates`. Check it with:
 
 ## Gemini chat POC
 
@@ -60,3 +56,17 @@ Run the API checks without calling Gemini:
 ```powershell
 .\.venv\Scripts\python.exe -m unittest api.test_app
 ```
+
+
+
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m api.app
+
+The API should be available at `http://localhost:10000/api/mandi-rates`. Check it with:
+
+
+git add .
+git status
+git commit -m "Add Gemini chatbot"
+git push -u origin main
