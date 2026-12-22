@@ -23,6 +23,7 @@ button, a { font: inherit; }
 .main-nav { display: flex; align-items: center; gap: 3px; margin-right: auto; margin-left: 32px; }
 .main-nav a.mat-mdc-button { min-width: 82px; color: #5f6368; font-weight: 500; }
 .main-nav a.active.mat-mdc-button { color: #174ea6; background: #e8f0fe; }
+.nav-chat-icon { width: 18px; height: 18px; margin-right: 4px; font-size: 18px; vertical-align: middle; }
 .header-tools { display: flex; align-items: center; gap: 10px; }
 .topbar-note { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
 .accessibility-toggle { color: #5f6368; }
@@ -40,6 +41,9 @@ main { padding: 0 32px; }
 .intro-copy { max-width: 550px; margin: 20px 0 25px; color: var(--muted); font-size: 16px; line-height: 1.7; }
 .intro-link.mat-mdc-unelevated-button { min-height: 45px; padding: 0 18px; border-radius: 6px; background: var(--green); color: #fff; font-weight: 700; }
 .intro-link mat-icon { margin-left: 9px; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chat-link.mat-mdc-outlined-button { min-height: 45px; border-color: #b7c8c0; color: #275b48; }
+.chat-link mat-icon { margin-right: 5px; }
 .pulse-card.mat-mdc-card { padding: 22px; border: 1px solid #dfe7df; border-radius: 8px; background: #fff; box-shadow: 0 14px 36px #193b2e0c; }
 .widget-top, .section-heading, .pulse-label, .update-topline { display: flex; align-items: center; justify-content: space-between; }
 .widget-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
@@ -111,6 +115,7 @@ main { padding: 0 32px; }
 	.main-nav { flex: 1; min-width: 0; gap: 0; margin-left: 4px; overflow-x: auto; scrollbar-width: none; }
 	.main-nav::-webkit-scrollbar { display: none; }
 	.main-nav a.mat-mdc-button { min-width: 0; flex: 0 0 auto; padding: 0 6px; font-size: 11px; }
+	.nav-chat-icon { display: none; }
 	.header-tools { gap: 0; }
 	.topbar-note { display: none; }
 	.site-footer { margin: 0 16px; }

@@ -4,7 +4,10 @@
       <p class="eyebrow"><span class="signal-dot"></span> Team space <span aria-hidden="true">/</span> {{ dateLabel }}</p>
       <h1 id="home-title">Less status chasing.<br><span>More shared momentum.</span></h1>
       <p class="intro-copy">A calm home for the work in motion: quick updates, visible progress, and the context everyone needs to keep moving.</p>
-      <a mat-flat-button class="intro-link" routerLink="/about">About this space <mat-icon>arrow_forward</mat-icon></a>
+      <div class="intro-actions">
+        <a mat-flat-button class="intro-link" routerLink="/about">About this space <mat-icon>arrow_forward</mat-icon></a>
+        <a mat-stroked-button class="chat-link" routerLink="/chat"><mat-icon>forum</mat-icon> Ask Kisan Mitra</a>
+      </div>
     </div>
     <mat-card class="pulse-card">
       <div class="widget-top"><span class="widget-label">Weekly pulse</span><span class="pulse-icon"><mat-icon>show_chart</mat-icon></span></div>

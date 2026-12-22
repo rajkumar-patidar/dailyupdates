@@ -18,13 +18,15 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the two primary navigation links', async () => {
+  it('should render the primary navigation links', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const navigation = compiled.querySelector('nav');
-    expect(navigation?.textContent).toContain('Home');
+    expect(navigation?.textContent).toContain('Mandi Rates');
+    expect(navigation?.textContent).toContain('Updates');
+    expect(navigation?.textContent).toContain('Chat');
     expect(navigation?.textContent).toContain('About');
   });
 });

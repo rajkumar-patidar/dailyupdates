@@ -23,22 +23,12 @@
 
     <div class="toolbar">
       <mat-form-field appearance="outline" class="search-field">
-        <mat-label>Search commodity or grade</mat-label>
+        <mat-label>Search table</mat-label>
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput type="search" [value]="searchTerm()" (input)="onSearch($event)" placeholder="e.g. Chana, Super">
-      </mat-form-field>
-      <mat-form-field appearance="outline" class="recommendation-field">
-        <mat-label>Recommendation</mat-label>
-        <mat-select [value]="recommendationFilter()" (selectionChange)="recommendationFilter.set($event.value)">
-          <mat-option value="ALL">All recommendations</mat-option>
-          <mat-option value="STRONG BUY">Strong buy</mat-option>
-          <mat-option value="HOLD">Hold</mat-option>
-          <mat-option value="WATCH">Watch</mat-option>
-          <mat-option value="SELL">Sell</mat-option>
-        </mat-select>
+        <input matInput type="search" [value]="searchTerm()" (input)="onSearch($event)" placeholder="Search any rate, grade, or signal">
       </mat-form-field>
       <button mat-button class="reset-button" type="button" (click)="resetFilters()">
-        <mat-icon>restart_alt</mat-icon> Reset filters
+        <mat-icon>restart_alt</mat-icon> Clear search
       </button>
     </div>
 
@@ -57,8 +47,8 @@
       <div class="empty-state">
         <span class="empty-icon"><mat-icon>search_off</mat-icon></span>
         <h3>No matching commodities</h3>
-        <p>Try another commodity or grade, or reset the filters to see all available rates.</p>
-        <button mat-stroked-button type="button" (click)="resetFilters()">Reset filters</button>
+        <p>Try a different search, or clear it to see all available rates.</p>
+        <button mat-stroked-button type="button" (click)="resetFilters()">Clear search</button>
       </div>
     } @else {
       <div class="table-scroll" role="region" aria-label="Neemuch mandi commodity prices" tabindex="0">

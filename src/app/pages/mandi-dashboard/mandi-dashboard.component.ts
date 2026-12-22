@@ -8,7 +8,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { DecimalPipe } from '@angular/common';
-import { MandiRate, MandiRecommendation } from '../../models/mandi-rate.model';
+import { MandiRate } from '../../models/mandi-rate.model';
 import { MandiRateService } from '../../services/mandi-rate.service';
 
 @Component({
@@ -34,7 +34,6 @@ export class MandiDashboardComponent implements AfterViewInit {
 
   readonly rates = signal<MandiRate[]>([]);
   readonly searchTerm = signal('');
-  readonly recommendationFilter = signal<MandiRecommendation | 'ALL'>('ALL');
   readonly loading = this.mandiRateService.loading;
   readonly error = this.mandiRateService.error;
   readonly displayedColumns = [
@@ -45,13 +44,11 @@ export class MandiDashboardComponent implements AfterViewInit {
 
   readonly filteredRates = computed(() => {
     const query = this.searchTerm().trim().toLocaleLowerCase();
-    const recommendation = this.recommendationFilter();
 
-    return this.rates().filter((rate) => {
-      const matchesSearch = !query || `${rate.commodity} ${rate.gradeNote}`.toLocaleLowerCase().includes(query);
-      const matchesRecommendation = recommendation === 'ALL' || rate.recommendation === recommendation;
-      return matchesSearch && matchesRecommendation;
-    });
+    if (!query) return this.rates();
+
+    return this.rates().filter((rate) => Object.values(rate)
+      .some((value) => String(value).toLocaleLowerCase().includes(query)));
   });
 
   readonly lastUpdated = computed(() => {
@@ -79,7 +76,6 @@ export class MandiDashboardComponent implements AfterViewInit {
 
   resetFilters(): void {
     this.searchTerm.set('');
-    this.recommendationFilter.set('ALL');
   }
 
   onSearch(event: Event): void {

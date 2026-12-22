@@ -11,6 +11,12 @@
 npm-debug.log
 yarn-error.log
 
+# Local secrets and Python environment
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
 # IDEs and editors
 .idea/
 .project

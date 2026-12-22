@@ -1,0 +1,59 @@
+<section class="chat-page" aria-label="Kisan Mitra assistant">
+  <aside class="chat-rail">
+    <a class="rail-brand" routerLink="/" aria-label="Back to mandi rates"><span class="brand-symbol"><mat-icon>agriculture</mat-icon></span><span>Kisan Mitra</span></a>
+    <button mat-stroked-button class="new-chat-button" type="button" (click)="newChat()"><mat-icon>add</mat-icon> New chat</button>
+    <div class="rail-note"><mat-icon>info</mat-icon><p>Answers can be incomplete. Verify important market or farming decisions with trusted local sources.</p></div>
+    <a class="rail-back" routerLink="/"><mat-icon>arrow_back</mat-icon> Mandi rates</a>
+  </aside>
+
+  <section class="chat-main">
+    <header class="chat-heading">
+      <div><p class="chat-kicker">KISAN MITRA · AI ASSISTANT</p><h1>What can I help with?</h1></div>
+      <span class="model-label"><span class="status-dot"></span> Gemini</span>
+    </header>
+
+    <div #conversation class="conversation" aria-live="polite" aria-label="Chat messages">
+      @if (messages().length === 0) {
+        <div class="welcome-state">
+          <div class="welcome-mark"><mat-icon>forum</mat-icon></div>
+          <h2>Ask about mandi markets and farming</h2>
+          <p>Get clear explanations and practical starting points. Always verify time-sensitive information locally.</p>
+          <div class="suggestions" aria-label="Suggested questions">
+            @for (suggestion of suggestions; track suggestion) {
+              <button type="button" class="suggestion" (click)="useSuggestion(suggestion)"><span>{{ suggestion }}</span><mat-icon>north_east</mat-icon></button>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="message-list">
+          @for (message of messages(); track message.id) {
+            <article class="message" [class.user-message]="message.role === 'user'" [class.assistant-message]="message.role === 'assistant'">
+              <span class="message-avatar"><mat-icon>{{ message.role === 'user' ? 'person' : 'agriculture' }}</mat-icon></span>
+              <div class="message-body">
+                <div class="message-label">{{ message.role === 'user' ? 'You' : 'Kisan Mitra' }}</div>
+                <p>{{ message.content }}</p>
+                @if (message.role === 'assistant') {
+                  <button mat-icon-button class="copy-button" type="button" (click)="copyMessage(message)" [attr.aria-label]="copiedMessageId() === message.id ? 'Copied response' : 'Copy response'" [title]="copiedMessageId() === message.id ? 'Copied' : 'Copy response'"><mat-icon>{{ copiedMessageId() === message.id ? 'check' : 'content_copy' }}</mat-icon></button>
+                }
+              </div>
+            </article>
+          }
+          @if (sending()) {
+            <div class="typing-row" role="status"><span class="message-avatar assistant-avatar"><mat-icon>agriculture</mat-icon></span><span class="typing-dots"><i></i><i></i><i></i></span><span class="typing-label">Kisan Mitra is thinking</span></div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (error()) {
+      <div class="chat-error" role="alert"><mat-icon>error_outline</mat-icon><span>{{ error() }}</span>@if (canRetry()) { <button mat-button type="button" (click)="retry()" [disabled]="sending()">Retry</button> }</div>
+    }
+
+    <form class="composer-wrap" (submit)="send($event)">
+      <label class="visually-hidden" for="chat-input">Message Kisan Mitra</label>
+      <textarea id="chat-input" rows="1" maxlength="4000" [value]="draft()" (input)="draft.set($any($event.target).value)" (keydown)="onComposerKeydown($event)" [disabled]="sending()" placeholder="Ask anything about mandi markets..." aria-describedby="composer-hint"></textarea>
+      <div class="composer-bottom"><span id="composer-hint">Enter to send · Shift + Enter for a new line</span><span class="composer-actions"><span class="char-count">{{ draft().length }} / 4000</span><button mat-icon-button type="submit" class="send-button" [disabled]="sending() || !draft().trim()" aria-label="Send message" title="Send message"><mat-icon>arrow_upward</mat-icon></button></span></div>
+    </form>
+    <p class="disclaimer">AI can make mistakes. Check important information with a trusted source.</p>
+  </section>
+</section>

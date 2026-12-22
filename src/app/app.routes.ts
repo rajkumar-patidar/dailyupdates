@@ -12,6 +12,11 @@ export const routes: Routes = [
 		loadComponent: () => import('./pages/home/home.page').then((module) => module.HomePage),
 		title: 'Daily Updates | Daily Update',
 	},
+	{
+		path: 'chat',
+		loadComponent: () => import('./pages/chat/chat.page').then((module) => module.ChatPage),
+		title: 'Kisan Mitra AI | Daily Update',
+	},
 	{ path: 'about', component: AboutPage, title: 'About | Daily Update' },
 	{ path: 'mandi-dashboard', redirectTo: '' },
 	{ path: '**', redirectTo: '' },
