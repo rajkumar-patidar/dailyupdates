@@ -41,4 +41,10 @@ describe('MandiRateService', () => {
     expect(service.error()).toContain('Rates could not be loaded');
     expect(service.loading()).toBe(false);
   });
+
+  it('loads Mandsaur rates from its separate API endpoint', () => {
+    service.getRates('mandsaur').subscribe();
+    httpTesting.expectOne('/api/mandsaur-rates').flush([]);
+    expect(service.loading()).toBe(false);
+  });
 });

@@ -28,6 +28,7 @@ h1 span { color: #60717b; font-size: 16px; font-weight: 600; }
 .live-dot { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: #27a36f; box-shadow: 0 0 0 4px #e6f4ec; }
 .refresh-button { min-height: 40px; border-color: #d7e0e5; border-radius: 8px; color: #33434d; }
 .refresh-button mat-icon { margin-right: 5px; }
+.market-tabs { margin: 0 0 14px; border-bottom: 1px solid #e6ebef; }
 .rates-section { overflow: hidden; border: 1px solid #e6ebef; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px #20344008; }
 .section-heading { justify-content: flex-end; min-height: 34px; padding: 6px 21px 0; }
 .result-count { color: #72808a; font-size: 11px; font-weight: 650; }
@@ -61,7 +62,7 @@ h1 span { color: #60717b; font-size: 16px; font-weight: 600; }
 .commodity-name { color: #263740; font-size: 12px; font-weight: 750; }
 .price-cell { font-weight: 650; font-variant-numeric: tabular-nums; }
 .modal-price { color: #21323b !important; font-weight: 800 !important; }
-.grade-cell, .band-cell { color: #667780 !important; }
+.arrival-cell, .band-cell { color: #667780 !important; }
 .change-pill { display: inline-flex; align-items: center; gap: 3px; padding: 5px 8px; border-radius: 999px; font-size: 10px; font-weight: 750; }
 .change-pill mat-icon { width: 13px; height: 13px; font-size: 13px; }
 .change-pill.positive { background: #e7f5ed; color: #147c55; }
@@ -72,7 +73,6 @@ h1 span { color: #60717b; font-size: 16px; font-weight: 600; }
 .recommendation-badge.hold { background: #edf2f6; color: #526977; }
 .recommendation-badge.watch { background: #fff5dc; color: #946512; }
 .recommendation-badge.sell { background: #ffedeb; color: #ba4447; }
-.mobile-grade { display: none; }
 @media (max-width: 1000px) {
   .mandi-dashboard { padding-top: 28px; }
   .dashboard-header { align-items: flex-start; }

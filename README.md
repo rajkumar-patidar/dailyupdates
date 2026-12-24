@@ -1,6 +1,6 @@
 # Daily Update
 
-Daily Update is an Angular 22 application for viewing Neemuch mandi rates, daily movement, buying-range context, and recommendation signals. The bundled rates are a sample snapshot, not a live market feed.
+Daily Update is an Angular 22 application for viewing Neemuch mandi rates, estimated crop arrivals in bags, daily movement, buying-range context, and recommendation signals. The mandi table shows the chart's estimated-arrival column in place of grade notes, and its market snapshot displays the auction chart date. The bundled rates are a sample snapshot, not a live market feed.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ Build the Angular app with `npm run build`. Run its unit tests with `npm test --
 
 ## Python API
 
-The Flask API returns the contents of `public/assets/data/mandi-rates.json` at `GET /api/mandi-rates`. Its health endpoint is `GET /api/health`. Build the Angular frontend before running Flask if you also want Flask to serve the frontend:
+The Flask API serves Neemuch rates from `public/assets/data/mandi-rates.json` at `GET /api/mandi-rates`, and Mandsaur rates from `public/assets/data/mandsaur-mandi-rates.json` at `GET /api/mandsaur-rates`. Their refresh endpoints are `GET /api/refresh-mandi` and `GET /api/refresh-mandsaur`, respectively. The Angular mandi page defaults to Neemuch and its Mandsaur tab reads only the Mandsaur JSON. The health endpoint is `GET /api/health`. Build the Angular frontend before running Flask if you also want Flask to serve the frontend:
 
 ```bash
 npm run build
@@ -31,6 +31,27 @@ python -m api.app
 ```
 
 The server listens on port `10000` by default, or the port provided by the `PORT` environment variable. It serves the compiled Angular frontend and API from one origin.
+
+## Scheduled mandi rates POC on Render
+
+The public `GET /api/refresh-mandi` endpoint fetches the dated mandi chart image embedded in the Neemuch article at `https://dailymandibhav.net/neemuch-mandi-bhav/`. Gemini transcribes the chart image only; it does not search the web or generate unsupported rates. The API validates the extracted rows and atomically replaces `public/assets/data/mandi-rates.json`. By default, it rejects charts more than seven days old, future-dated charts, and invalid transcriptions, leaving the previous JSON in place. Set `MANDI_MAX_CHART_AGE_DAYS=0` in local `.env` only when testing with an older chart; future dates are still rejected. It is limited to three calls per IP per day and checks the source on every call, even when saved rates already have today's date. The existing `GET /api/mandi-rates` endpoint reads that file on each request, so Angular needs no change. The source currently publishes a dated chart image rather than a PDF, and the scheduled job calls the Flask endpoint directly; an MCP server is not part of this flow.
+
+Set these environment variables on the Render web service:
+
+- `GEMINI_API_KEY`: your Gemini API key.
+
+The extractor instructions are in `api/gemini_service.py`. Estimated bag arrivals and prices come from the chart; previous-day change and the app's grade/buying-band/recommendation fields are retained from a matching saved commodity when available. New commodities use `0`, `N/A`, and `HOLD` where the chart does not provide those fields. A modal outside the reported min/max by at most 2% is preserved and flagged in `gradeNote`; larger conflicts are rejected. No prompt environment variable is required.
+
+For a proof of concept, create a separate Cron Job from this repository in the Render Dashboard for each market. Use the Python runtime, build command `true`, and start command `python -m api.trigger_mandi_refresh`. Set the schedule to `30 0 * * *` (Render schedules use UTC, so this is 6:00 AM India time). For Neemuch, set `MANDI_REFRESH_URL` to `https://dailyupdates-pfv9.onrender.com/api/refresh-mandi`; for Mandsaur, create a second job and set it to `https://dailyupdates-pfv9.onrender.com/api/refresh-mandsaur`. Each job calls the web service, which writes only to that market's JSON file; it does not try to write its own separate filesystem.
+
+You can test the endpoint manually with PowerShell before creating the schedule:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri 'https://dailyupdates-pfv9.onrender.com/api/refresh-mandi'
+Invoke-RestMethod -Method Get -Uri 'https://dailyupdates-pfv9.onrender.com/api/refresh-mandsaur'
+```
+
+This endpoint is public and triggers a billable Gemini call when rates are stale; the per-IP limit is only best-effort abuse control. This POC writes to the web service's ephemeral filesystem. It can serve the new file while that instance is running, but Render restarts or redeploys can restore the bundled sample. Render Cron Jobs are separately billed; check the current price before creating one. For durable updates, move the file to persistent or shared storage.
 
 ## Deploy to Render
 
@@ -70,3 +91,6 @@ git add .
 git status
 git commit -m "Add Gemini chatbot"
 git push -u origin main
+
+
+https://aistudio.google.com/rate-limit?timeRange=last-28-days&project=default-demo-app-9c530

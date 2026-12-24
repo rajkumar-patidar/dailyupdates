@@ -6,10 +6,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTabsModule } from '@angular/material/tabs';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { DecimalPipe } from '@angular/common';
 import { MandiRate } from '../../models/mandi-rate.model';
-import { MandiRateService } from '../../services/mandi-rate.service';
+import { MandiMarket, MandiRateService } from '../../services/mandi-rate.service';
 
 @Component({
   selector: 'app-mandi-dashboard',
@@ -22,6 +23,7 @@ import { MandiRateService } from '../../services/mandi-rate.service';
     MatProgressBarModule,
     MatSelectModule,
     MatSortModule,
+    MatTabsModule,
     MatTableModule,
   ],
   templateUrl: './mandi-dashboard.component.html',
@@ -33,12 +35,14 @@ export class MandiDashboardComponent implements AfterViewInit {
   @ViewChild(MatSort) private sort?: MatSort;
 
   readonly rates = signal<MandiRate[]>([]);
+  readonly activeMarket = signal<MandiMarket>('neemuch');
+  readonly selectedMarketIndex = computed(() => this.activeMarket() === 'neemuch' ? 0 : 1);
   readonly searchTerm = signal('');
   readonly loading = this.mandiRateService.loading;
   readonly error = this.mandiRateService.error;
   readonly displayedColumns = [
-    'commodity', 'minPrice', 'maxPrice', 'modalPrice', 'prevDayChangePct',
-    'gradeNote', 'buyingBand', 'recommendation',
+    'commodity', 'estimatedArrivalBags', 'minPrice', 'maxPrice', 'modalPrice',
+    'prevDayChangePct', 'buyingBand', 'recommendation',
   ];
   readonly dataSource = new MatTableDataSource<MandiRate>([]);
 
@@ -51,9 +55,14 @@ export class MandiDashboardComponent implements AfterViewInit {
       .some((value) => String(value).toLocaleLowerCase().includes(query)));
   });
 
-  readonly lastUpdated = computed(() => {
+  readonly chartDate = computed(() => {
     const latest = this.rates().reduce((timestamp, rate) => Math.max(timestamp, Date.parse(rate.lastUpdated)), 0);
-    return latest ? new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit' }).format(latest) : '';
+    return latest ? new Intl.DateTimeFormat('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'Asia/Kolkata',
+    }).format(latest) : '';
   });
 
   constructor() {
@@ -68,10 +77,20 @@ export class MandiDashboardComponent implements AfterViewInit {
   }
 
   loadRates(): void {
-    this.mandiRateService.getRates().subscribe({
+    this.mandiRateService.getRates(this.activeMarket()).subscribe({
       next: (rates) => this.rates.set(rates),
       error: () => undefined,
     });
+  }
+
+  selectMarket(index: number): void {
+    const market: MandiMarket = index === 1 ? 'mandsaur' : 'neemuch';
+    if (market === this.activeMarket()) return;
+
+    this.activeMarket.set(market);
+    this.resetFilters();
+    this.rates.set([]);
+    this.loadRates();
   }
 
   resetFilters(): void {

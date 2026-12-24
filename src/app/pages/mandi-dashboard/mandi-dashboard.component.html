@@ -1,20 +1,30 @@
 <main class="mandi-dashboard">
   <header class="dashboard-header">
     <div class="title-block">
-      <p class="eyebrow">NEEMUCH · MADHYA PRADESH</p>
-      <h1>नीमच मंडी दैनिक भाव <span>(Neemuch Mandi Daily Updates)</span></h1>
-      <p class="subtitle">Daily commodity prices, market movement and buying signals.</p>
+      <p class="eyebrow">{{ activeMarket() === 'neemuch' ? 'NEEMUCH' : 'MANDSAUR' }} · MADHYA PRADESH</p>
+      <h1>{{ activeMarket() === 'neemuch' ? 'नीमच मंडी दैनिक भाव' : 'मंदसौर मंडी दैनिक भाव' }} <span>({{ activeMarket() === 'neemuch' ? 'Neemuch' : 'Mandsaur' }} Mandi Daily Updates)</span></h1>
+      <p class="subtitle">Daily mandi prices, market movement and buying signals.</p>
     </div>
     <div class="header-actions">
       <div class="update-badge" aria-live="polite">
         <span class="live-dot"></span>
-        <span><strong>Market snapshot</strong><small>{{ lastUpdated() ? 'Updated at ' + lastUpdated() : 'Awaiting rates' }}</small></span>
+        <span><strong>Market snapshot</strong><small>{{ chartDate() ? 'Chart date: ' + chartDate() : 'Awaiting rates' }}</small></span>
       </div>
       <button mat-stroked-button type="button" class="refresh-button" (click)="loadRates()" [disabled]="loading()" aria-label="Refresh mandi rates">
         <mat-icon>refresh</mat-icon><span>Refresh</span>
       </button>
     </div>
   </header>
+
+  <mat-tab-group
+    class="market-tabs"
+    aria-label="Select mandi market"
+    [selectedIndex]="selectedMarketIndex()"
+    (selectedIndexChange)="selectMarket($event)"
+  >
+    <mat-tab label="Neemuch"></mat-tab>
+    <mat-tab label="Mandsaur"></mat-tab>
+  </mat-tab-group>
 
   <section class="rates-section" aria-label="Mandi rates">
     <div class="section-heading">
@@ -25,7 +35,7 @@
       <mat-form-field appearance="outline" class="search-field">
         <mat-label>Search table</mat-label>
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput type="search" [value]="searchTerm()" (input)="onSearch($event)" placeholder="Search any rate, grade, or signal">
+        <input matInput type="search" [value]="searchTerm()" (input)="onSearch($event)" placeholder="Search commodities, prices, arrivals, or signals">
       </mat-form-field>
       <button mat-button class="reset-button" type="button" (click)="resetFilters()">
         <mat-icon>restart_alt</mat-icon> Clear search
@@ -46,16 +56,25 @@
     } @else if (filteredRates().length === 0) {
       <div class="empty-state">
         <span class="empty-icon"><mat-icon>search_off</mat-icon></span>
-        <h3>No matching commodities</h3>
-        <p>Try a different search, or clear it to see all available rates.</p>
-        <button mat-stroked-button type="button" (click)="resetFilters()">Clear search</button>
+        @if (rates().length === 0) {
+          <h3>No {{ activeMarket() === 'neemuch' ? 'Neemuch' : 'Mandsaur' }} rates loaded</h3>
+          <p>This market's rates file is empty. Run its chart refresh endpoint to load published rates.</p>
+        } @else {
+          <h3>No matching commodities</h3>
+          <p>Try a different search, or clear it to see all available rates.</p>
+          <button mat-stroked-button type="button" (click)="resetFilters()">Clear search</button>
+        }
       </div>
     } @else {
       <div class="table-scroll" role="region" aria-label="Neemuch mandi commodity prices" tabindex="0">
         <table mat-table [dataSource]="dataSource" matSort class="rates-table">
           <ng-container matColumnDef="commodity">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Commodity</th>
-            <td mat-cell *matCellDef="let rate"><strong class="commodity-name">{{ rate.commodity }}</strong><small class="mobile-grade">{{ rate.gradeNote }}</small></td>
+            <td mat-cell *matCellDef="let rate"><strong class="commodity-name">{{ rate.commodity }}</strong></td>
+          </ng-container>
+          <ng-container matColumnDef="estimatedArrivalBags">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Estimated arrival (bags)</th>
+            <td mat-cell *matCellDef="let rate" class="arrival-cell">{{ rate.estimatedArrivalBags | number:'1.0-0' }}</td>
           </ng-container>
           <ng-container matColumnDef="minPrice">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Min Price</th>
@@ -75,10 +94,6 @@
               <mat-icon>{{ rate.prevDayChangePct > 0 ? 'north' : rate.prevDayChangePct < 0 ? 'south' : 'remove' }}</mat-icon>
               {{ rate.prevDayChangePct > 0 ? '+' : '' }}{{ rate.prevDayChangePct | number:'1.2-2' }}%
             </span></td>
-          </ng-container>
-          <ng-container matColumnDef="gradeNote">
-            <th mat-header-cell *matHeaderCellDef>Grade note</th>
-            <td mat-cell *matCellDef="let rate" class="grade-cell">{{ rate.gradeNote }}</td>
           </ng-container>
           <ng-container matColumnDef="buyingBand">
             <th mat-header-cell *matHeaderCellDef>1Y buying band</th>

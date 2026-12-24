@@ -1,53 +1,29 @@
 <div class="home-page">
   <section class="home-intro" aria-labelledby="home-title">
-    <div>
-      <p class="eyebrow"><span class="signal-dot"></span> Team space <span aria-hidden="true">/</span> {{ dateLabel }}</p>
-      <h1 id="home-title">Less status chasing.<br><span>More shared momentum.</span></h1>
-      <p class="intro-copy">A calm home for the work in motion: quick updates, visible progress, and the context everyone needs to keep moving.</p>
+    <div class="intro-copy-block">
+      <p class="eyebrow"><span class="signal-dot"></span> Kisan Mitra <span aria-hidden="true">/</span> Neemuch Mandi <span aria-hidden="true">/</span> {{ dateLabel }}</p>
+      <h1 id="home-title">Know the market.<br><span>Ask what comes next.</span></h1>
+      <p class="intro-copy">Your daily starting point for Neemuch mandi bhav and practical answers on markets and farming, all in one place.</p>
       <div class="intro-actions">
-        <a mat-flat-button class="intro-link" routerLink="/about">About this space <mat-icon>arrow_forward</mat-icon></a>
-        <a mat-stroked-button class="chat-link" routerLink="/chat"><mat-icon>forum</mat-icon> Ask Kisan Mitra</a>
+        <a mat-flat-button class="intro-link" routerLink="/mandi-dashboard">Explore mandi rates <mat-icon>arrow_forward</mat-icon></a>
+        <a mat-stroked-button class="chat-link" routerLink="/chat"><mat-icon>forum</mat-icon> Chat with Kisan Mitra</a>
       </div>
     </div>
-    <mat-card class="pulse-card">
-      <div class="widget-top"><span class="widget-label">Weekly pulse</span><span class="pulse-icon"><mat-icon>show_chart</mat-icon></span></div>
-      <p class="pulse-number">68%</p>
-      <p class="pulse-caption">of this week's priorities are moving</p>
-      <mat-progress-bar mode="determinate" value="68" aria-label="68 percent of weekly priorities are moving"></mat-progress-bar>
-      <div class="pulse-label"><span>On track together</span><strong>+12% this week</strong></div>
-    </mat-card>
-  </section>
-
-  <section class="updates-section" aria-labelledby="updates-title">
-    <div class="section-heading"><div><h2 id="updates-title">Latest updates</h2><p>Small steps, made visible.</p></div><span class="widget-label">{{ updates().length }} fresh notes</span></div>
-    <div class="feed-layout">
-      <div class="updates-panel" aria-live="polite">
-        @for (update of updates(); track update.title) {
-          <article class="update-row">
-            <span class="update-icon"><mat-icon>{{ update.icon }}</mat-icon></span>
-            <div class="update-content">
-              <div class="update-topline"><span class="update-category">{{ update.category }}</span><span class="update-time">{{ update.publishedAt }}</span></div>
-              <h3>{{ update.title }}</h3><p>{{ update.summary }}</p>
-            </div>
-            <span class="update-author">{{ update.author }}</span>
-          </article>
-        }
-      </div>
-      <aside class="focus-panel" aria-label="Team focus">
-        <div class="widget-top"><span class="widget-label">The focus</span><mat-icon aria-hidden="true">north_east</mat-icon></div>
-        <h3>One clear next step.</h3>
-        <p>Keep the important work visible. Share what changed, what is next, and where a teammate can help.</p>
-        <div class="focus-stat"><strong>3</strong><span>updates shared today</span></div>
-      </aside>
-    </div>
+    <aside class="market-note" aria-label="What you can do here">
+      <div class="market-note-top"><span class="market-note-icon"><mat-icon>storefront</mat-icon></span><span class="widget-label">Your market toolkit</span></div>
+      <h2>From today's bhav to your next question.</h2>
+      <p>Check the market snapshot, then ask Kisan Mitra for a clearer read on what matters to you.</p>
+      <div class="market-note-links"><a routerLink="/mandi-dashboard"><span>Neemuch mandi rates</span><mat-icon>north_east</mat-icon></a><a routerLink="/chat"><span>Ask Kisan Mitra</span><mat-icon>north_east</mat-icon></a></div>
+    </aside>
   </section>
 
   <section class="features-block" aria-labelledby="features-title">
-    <h2 id="features-title" class="features-heading">A better rhythm for everyday work</h2>
+    <div class="section-heading"><div><p class="eyebrow">A clearer view of the market</p><h2 id="features-title">Useful information, ready when you are.</h2></div><span class="feature-date">Daily tools for {{ dateLabel }}</span></div>
     <div class="feature-grid">
-      <article class="feature-item"><span class="feature-symbol"><mat-icon>dynamic_feed</mat-icon></span><div><h3>Quick team updates</h3><p>Share progress and blockers in a readable feed, without another meeting.</p></div></article>
-      <article class="feature-item"><span class="feature-symbol"><mat-icon>monitoring</mat-icon></span><div><h3>Progress at a glance</h3><p>Lightweight widgets make the week's momentum easy to spot.</p></div></article>
-      <article class="feature-item"><span class="feature-symbol"><mat-icon>bookmark_added</mat-icon></span><div><h3>Context that sticks</h3><p>Keep decisions and next steps close to the updates they belong to.</p></div></article>
+      <article class="feature-item"><span class="feature-symbol"><mat-icon>price_change</mat-icon></span><div><span class="feature-number">01 / MARKET</span><h3>See Neemuch mandi bhav</h3><p>Browse commodity-wise minimum, maximum and modal prices, with grade notes and market recommendations.</p><a routerLink="/mandi-dashboard">Open rates <mat-icon>arrow_forward</mat-icon></a></div></article>
+      <article class="feature-item"><span class="feature-symbol"><mat-icon>monitoring</mat-icon></span><div><span class="feature-number">02 / MOVEMENT</span><h3>Spot changes at a glance</h3><p>Compare 24-hour price movement and one-year buying bands. Search and sort the table to find a crop quickly.</p><a routerLink="/mandi-dashboard">Compare prices <mat-icon>arrow_forward</mat-icon></a></div></article>
+      <article class="feature-item"><span class="feature-symbol"><mat-icon>forum</mat-icon></span><div><span class="feature-number">03 / GUIDANCE</span><h3>Ask Kisan Mitra</h3><p>Chat about mandi markets and farming, get a plain-language explanation, and follow up with your own questions.</p><a routerLink="/chat">Start a conversation <mat-icon>arrow_forward</mat-icon></a></div></article>
     </div>
+    <p class="market-disclaimer"><mat-icon>info</mat-icon> Rates and AI responses can change or be incomplete. Confirm important decisions with trusted local sources.</p>
   </section>
 </div>
