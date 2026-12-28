@@ -1,4 +1,5 @@
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from google.genai.errors import ServerError
@@ -24,6 +25,49 @@ class GeminiServiceTests(unittest.TestCase):
         request = client.models.generate_content.call_args.kwargs
         self.assertEqual(request["model"], "gemini-3.5-flash-lite")
         self.assertEqual([item.role for item in request["contents"]], ["user", "model", "user"])
+
+    def test_routes_requested_date_function_call_through_mcp_and_returns_model_answer(self):
+        function_call = SimpleNamespace(
+            name="get_current_datetime",
+            args={"timezone_name": "Asia/Kolkata"},
+        )
+        model_tool_turn = SimpleNamespace(
+            role="model",
+            parts=[SimpleNamespace(function_call=function_call)],
+        )
+        first_response = SimpleNamespace(
+            candidates=[SimpleNamespace(content=model_tool_turn)],
+            text=None,
+        )
+        final_response = SimpleNamespace(candidates=[], text="Today is 28 December 2026 in India.")
+        tool_result = {
+            "date": "2026-12-28",
+            "time": "21:00:00",
+            "timezone": "Asia/Kolkata",
+            "utc_offset": "+0530",
+        }
+
+        with patch("api.gemini_service.genai.Client") as client_factory, patch(
+            "api.gemini_service.call_research_tool", return_value=tool_result
+        ) as call_tool:
+            client = client_factory.return_value
+            client.models.generate_content.side_effect = [first_response, final_response]
+
+            answer = generate_reply(
+                [{"role": "user", "content": "What is today's date in India?"}],
+                "test-key",
+                "gemini-3.5-flash-lite",
+            )
+
+        self.assertEqual(answer, "Today is 28 December 2026 in India.")
+        call_tool.assert_called_once_with("get_current_datetime", {"timezone_name": "Asia/Kolkata"})
+        self.assertEqual(client.models.generate_content.call_count, 2)
+        follow_up = client.models.generate_content.call_args_list[1].kwargs["contents"][-1]
+        self.assertEqual(follow_up.role, "user")
+        self.assertEqual(
+            follow_up.parts[0].function_response.response,
+            tool_result,
+        )
 
     def test_mandi_extraction_sends_chart_image_without_search_grounding(self):
         with patch("api.gemini_service.genai.Client") as client_factory:

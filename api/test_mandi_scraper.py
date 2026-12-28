@@ -11,16 +11,17 @@ class MandiScraperTests(unittest.TestCase):
         <img src="/wp-content/uploads/2026/12/IMG-20261210-WA0036-1235x1536.jpg">
         <img src="/wp-content/uploads/2025/07/Picsart_25-06-28.png">
         <img src="https://dailymandibhav.net/wp-content/uploads/2026/12/IMG-20261212-WA0011.jpg">
+        <img src="https://dailymandibhav.net/wp-content/uploads/2026/12/Screenshot_2026-12-28-17-42-01-56_c37d74246d9c81aa0bb824b57eaf7062.jpg">
         <img src="https://dailymandibhav.net/mandsaur/IMG-20261220-WA0001.jpg">
         <img src="https://other.example/IMG-20261230-WA0001.jpg">
         """
 
         chart_date, image_url = _dated_chart_candidates(html, "https://dailymandibhav.net/neemuch-mandi-bhav/")
 
-        self.assertEqual(chart_date, date(2026, 12, 12))
+        self.assertEqual(chart_date, date(2026, 12, 28))
         self.assertEqual(
             image_url,
-            "https://dailymandibhav.net/wp-content/uploads/2026/12/IMG-20261212-WA0011.jpg",
+            "https://dailymandibhav.net/wp-content/uploads/2026/12/Screenshot_2026-12-28-17-42-01-56_c37d74246d9c81aa0bb824b57eaf7062.jpg",
         )
 
     def test_rejects_pages_without_a_dated_chart_image(self):

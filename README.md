@@ -32,6 +32,17 @@ python -m api.app
 
 The server listens on port `10000` by default, or the port provided by the `PORT` environment variable. It serves the compiled Angular frontend and API from one origin.
 
+## Research MCP server
+
+`api.research_mcp` is a standalone MCP server using stdio transport. The workspace configuration is in `.vscode/mcp.json`; after installing dependencies, open that file in VS Code and start the `daily-update-research` server from the MCP controls. Its tools are:
+
+- `get_current_datetime(timezone_name)`: returns the current date, time, timezone and UTC offset. The timezone defaults to `Asia/Kolkata`; use an IANA name such as `America/New_York` for another location.
+- `get_current_weather(location)`: geocodes a city/place and returns current conditions, observation time, timezone, temperature, humidity, precipitation and wind.
+
+Weather data comes from Open-Meteo's public geocoding and forecast APIs and requires no API key. A weather lookup sends the requested place name to Open-Meteo. The server limits each HTTP request to 10 seconds. Install Python dependencies with `pip install -r requirements.txt` before starting the MCP server.
+
+These tools are available to MCP hosts, but are not yet connected to the website's `POST /api/chat`; that endpoint still sends conversation text directly to Gemini. Connecting an MCP client and adding tool-selection/result handling to the chat backend is a separate integration step.
+
 ## Scheduled mandi rates POC on Render
 
 The public `GET /api/refresh-mandi` endpoint fetches the dated mandi chart image embedded in the Neemuch article at `https://dailymandibhav.net/neemuch-mandi-bhav/`. Gemini transcribes the chart image only; it does not search the web or generate unsupported rates. The API validates the extracted rows and atomically replaces `public/assets/data/mandi-rates.json`. By default, it rejects charts more than seven days old, future-dated charts, and invalid transcriptions, leaving the previous JSON in place. Set `MANDI_MAX_CHART_AGE_DAYS=0` in local `.env` only when testing with an older chart; future dates are still rejected. It is limited to three calls per IP per day and checks the source on every call, even when saved rates already have today's date. The existing `GET /api/mandi-rates` endpoint reads that file on each request, so Angular needs no change. The source currently publishes a dated chart image rather than a PDF, and the scheduled job calls the Flask endpoint directly; an MCP server is not part of this flow.

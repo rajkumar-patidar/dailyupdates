@@ -1,12 +1,61 @@
-<div class="about-page">
-  <section class="about-intro">
-    <p class="eyebrow"><span class="signal-dot"></span> About Daily Update</p>
-    <h1>Good work deserves<br><span>a clear signal.</span></h1>
-    <p>Daily Update is a simple team space for sharing progress, keeping useful context close, and seeing where work is moving. It makes everyday updates easier to find and easier to act on.</p>
+<div class="about-portfolio">
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="about-hero-copy">
+      <p class="about-kicker"><span class="signal-dot"></span> FULL-STACK DEVELOPER · AI BUILDER</p>
+      <h1 id="about-title">Hi, I'm Rajkumar<br><em>Patidar.</em></h1>
+      <p class="about-lede">I build modern web experiences, backend APIs and microservices with a broad stack, and explore AI agents and tools to solve real problems.</p>
+      <div class="about-markets" aria-label="Technologies">
+        <span>Angular</span><span>Next.js</span><span>Node.js</span><span>TypeScript</span><span>Java</span><span>Spring Boot</span><span>Microservices</span><span>PHP</span><span>Python</span><span>FastAPI</span><span>Flask</span><span>AI Agents</span><span>AI Tools</span><span>Git</span><span>CI/CD</span><span>Docker</span><span>Render</span>
+      </div>
+      <div class="about-actions">
+        <a class="about-primary" routerLink="/mandi-dashboard">See a project <mat-icon aria-hidden="true">arrow_forward</mat-icon></a>
+        <a class="about-secondary" routerLink="/contact">Get in touch <mat-icon aria-hidden="true">north_east</mat-icon></a>
+      </div>
+    </div>
+    <figure class="about-hero-visual">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85" alt="Laptop and code on a developer's workspace" fetchpriority="high">
+    </figure>
   </section>
-  <section class="about-details" aria-label="About this website">
-    <article class="about-detail"><mat-icon aria-hidden="true">visibility</mat-icon><h2>Why it exists</h2><p>Important work often gets scattered across chats and meetings. This space brings the latest notes together so a team can stay aligned without adding more noise.</p></article>
-    <article class="about-detail"><mat-icon aria-hidden="true">widgets</mat-icon><h2>What it includes</h2><p>A shared update feed, a quick view of weekly momentum, and small signals for the priorities and next steps that matter today.</p></article>
+
+  <section class="about-facts" aria-label="Technical toolkit">
+    <div><strong>Frontend</strong><span>Angular · Next.js · TypeScript</span></div>
+    <div><strong>Backend</strong><span>Java · Spring Boot · Node.js</span></div>
+    <div><strong>Python APIs</strong><span>FastAPI · Flask · REST</span></div>
+    <div><strong>Deployment</strong><span>Git · CI/CD · Docker · Render</span></div>
   </section>
-  <aside class="about-note"><mat-icon aria-hidden="true">lightbulb</mat-icon><p><strong>Built for clarity.</strong> Keep updates short, make progress visible, and leave room for people to focus on the work.</p></aside>
+
+  <section class="about-capabilities" aria-labelledby="about-capabilities-title">
+    <header class="about-section-heading">
+      <div><p class="about-kicker">TECHNICAL TOOLKIT</p><h2 id="about-capabilities-title">From polished interfaces to intelligent systems.</h2></div>
+      <p>I enjoy connecting product thinking with strong engineering fundamentals across the full stack.</p>
+    </header>
+    <div class="capability-grid">
+      <article class="capability-item">
+        <span class="capability-icon"><mat-icon aria-hidden="true">web</mat-icon></span>
+        <p class="capability-index">01 / FRONTEND</p>
+        <h3>Interfaces built for clarity</h3>
+        <p>Angular and Next.js interfaces with TypeScript, plus Node.js for full-stack JavaScript development.</p>
+        <a routerLink="/updates">Explore the app <mat-icon aria-hidden="true">arrow_forward</mat-icon></a>
+      </article>
+      <article class="capability-item">
+        <span class="capability-icon"><mat-icon aria-hidden="true">dns</mat-icon></span>
+        <p class="capability-index">02 / BACKEND</p>
+        <h3>Backend built to scale</h3>
+        <p>Java and Spring Boot, PHP, and Python with FastAPI or Flask for REST APIs and microservices.</p>
+        <a routerLink="/mandi-dashboard">See it in a project <mat-icon aria-hidden="true">arrow_forward</mat-icon></a>
+      </article>
+      <article class="capability-item">
+        <span class="capability-icon"><mat-icon aria-hidden="true">neurology</mat-icon></span>
+        <p class="capability-index">03 / AI</p>
+        <h3>Useful AI, not just hype</h3>
+        <p>AI agents and tools that connect models to real workflows, with thoughtful prompts and validation around outputs.</p>
+        <a routerLink="/chat">Try the AI assistant <mat-icon aria-hidden="true">arrow_forward</mat-icon></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-cta" aria-labelledby="about-cta-title">
+    <div><p class="about-kicker">HAVE A PROJECT IN MIND?</p><h2 id="about-cta-title">Build something useful.<br><em>Make it matter.</em></h2></div>
+    <div class="about-cta-actions"><a routerLink="/contact">Let's talk <mat-icon aria-hidden="true">arrow_forward</mat-icon></a><a routerLink="/mandi-dashboard">View the project</a></div>
+  </section>
 </div>

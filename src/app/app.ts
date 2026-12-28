@@ -10,9 +10,12 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   templateUrl: './app-shell.html',
 })
 export class App {
-  readonly highContrast = signal(false);
+  readonly darkTheme = signal(typeof localStorage !== 'undefined' && localStorage.getItem('codewithraj-theme') === 'dark');
 
-  toggleAccessibility(): void {
-    this.highContrast.update((enabled) => !enabled);
+  toggleTheme(): void {
+    this.darkTheme.update((enabled) => !enabled);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('codewithraj-theme', this.darkTheme() ? 'dark' : 'light');
+    }
   }
 }

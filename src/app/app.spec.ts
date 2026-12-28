@@ -28,5 +28,11 @@ describe('App', () => {
     expect(navigation?.textContent).toContain('Updates');
     expect(navigation?.textContent).toContain('Chat');
     expect(navigation?.textContent).toContain('About');
+    expect(navigation?.textContent).toContain('Contact');
+    expect(compiled.querySelector('.theme-toggle')).toBeTruthy();
+
+    (compiled.querySelector('.theme-toggle') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.site-shell')?.classList.contains('dark-theme')).toBe(true);
   });
 });

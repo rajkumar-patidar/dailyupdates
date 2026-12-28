@@ -1,0 +1,35 @@
+<div class="contact-page">
+  <section class="contact-intro" aria-labelledby="contact-title">
+    <p class="contact-pill"><span class="contact-status"></span> Contact</p>
+    <h1 id="contact-title">Let's <em>talk.</em></h1>
+    <p>Have a question, an idea, or want to work together? Send a message and I'll get back to you.</p>
+  </section>
+
+  <div class="contact-layout">
+    <form class="contact-form" (submit)="sendMessage($event)">
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" autocomplete="name" required>
+
+      <label for="contact-email">Email</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <p class="field-hint">So I can reply to you.</p>
+
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="6" maxlength="4000" required></textarea>
+
+      <button class="contact-submit" type="submit">Send message <mat-icon aria-hidden="true">arrow_forward</mat-icon></button>
+      <p class="form-note">Your email app will open with the message ready to send.</p>
+    </form>
+
+    <aside class="contact-details" aria-label="Contact details">
+      <article class="contact-card">
+        <span class="contact-icon email-icon"><mat-icon aria-hidden="true">alternate_email</mat-icon></span>
+        <div><h2>Email</h2><a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a></div>
+      </article>
+      <article class="contact-card">
+        <span class="contact-icon location-icon"><mat-icon aria-hidden="true">public</mat-icon></span>
+        <div><h2>Location</h2><p>Online</p></div>
+      </article>
+    </aside>
+  </div>
+</div>

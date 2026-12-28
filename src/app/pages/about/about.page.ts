@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [MatIconModule],
+  imports: [MatIconModule, RouterLink],
   selector: 'app-about-page',
   styleUrl: './about.page.scss',
   templateUrl: './about.page.html',

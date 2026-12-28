@@ -1,29 +1,44 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="site-shell" [class.accessibility-mode]="highContrast()">
+<div class="site-shell" [class.dark-theme]="darkTheme()">
   <header class="topbar">
-    <a class="brand" routerLink="/updates" aria-label="Daily Update home">
-      <span class="brand-mark"><mat-icon>storefront</mat-icon></span>
-      <span class="brand-name">किसान मित्र</span>
+    <a class="brand" routerLink="/updates" aria-label="CodeWithRaj home">
+      <span class="brand-mark"><mat-icon>code</mat-icon></span>
+      <span class="brand-name">CodeWithRaj</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a mat-button routerLink="/updates" routerLinkActive="active">Home</a>
+      <a mat-button routerLink="/updates" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Updates</a>
       <a mat-button routerLink="/mandi-dashboard" routerLinkActive="active">Mandi Rates</a>
-      <a mat-button routerLink="/chat" routerLinkActive="active"><mat-icon class="nav-chat-icon">forum</mat-icon> Chat</a>
+      <a mat-button routerLink="/chat" routerLinkActive="active">Chat</a>
       <a mat-button routerLink="/about" routerLinkActive="active">About</a>
+      <a mat-button routerLink="/contact" routerLinkActive="active">Contact</a>
     </nav>
     <div class="header-tools">
       <button
         mat-icon-button
-        class="accessibility-toggle"
+        class="theme-toggle"
         type="button"
-        (click)="toggleAccessibility()"
-        [attr.aria-pressed]="highContrast()"
-        [attr.aria-label]="highContrast() ? 'Turn off high contrast' : 'Turn on high contrast'"
-        title="Toggle high contrast">
-        <mat-icon>accessibility_new</mat-icon>
+        (click)="toggleTheme()"
+        [attr.aria-pressed]="darkTheme()"
+        [attr.aria-label]="darkTheme() ? 'Switch to light theme' : 'Switch to dark theme'"
+        title="Change theme">
+        <mat-icon>{{ darkTheme() ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
     </div>
   </header>
   <main id="main-content" tabindex="-1"><router-outlet /></main>
-  <footer class="site-footer"><span>किसान मित्र</span><span>नीमच मंडी दैनिक भाव</span></footer>
+  <footer class="site-footer">
+    <section class="skills-marquee" aria-label="Skills and technologies">
+      <p class="skills-marquee-accessible">Angular, TypeScript, Node.js, Next.js, Java, Spring Boot, Microservices, PHP, Python, FastAPI, Flask, AI Agents, AI Tools, Gemini API, REST APIs, Git, CI/CD, Docker and Render.</p>
+      <div class="skills-marquee-window" aria-hidden="true">
+        <div class="skills-marquee-track">
+          <ul class="skills-marquee-group">
+            <li>Angular</li><li>TypeScript</li><li>Node.js</li><li>Next.js</li><li>Java</li><li>Spring Boot</li><li>Microservices</li><li>PHP</li><li>Python</li><li>FastAPI</li><li>Flask</li><li>AI Agents</li><li>AI Tools</li><li>Gemini API</li><li>REST APIs</li><li>Git</li><li>CI/CD</li><li>Docker</li><li>Render</li>
+          </ul>
+          <ul class="skills-marquee-group" aria-hidden="true">
+            <li>Angular</li><li>TypeScript</li><li>Node.js</li><li>Next.js</li><li>Java</li><li>Spring Boot</li><li>Microservices</li><li>PHP</li><li>Python</li><li>FastAPI</li><li>Flask</li><li>AI Agents</li><li>AI Tools</li><li>Gemini API</li><li>REST APIs</li><li>Git</li><li>CI/CD</li><li>Docker</li><li>Render</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </footer>
 </div>

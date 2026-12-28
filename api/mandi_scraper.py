@@ -19,7 +19,10 @@ MARKET_SOURCES = {
     },
 }
 ALLOWED_HOSTS = {"dailymandibhav.net", "www.dailymandibhav.net"}
-CHART_FILENAME_DATE = re.compile(r"IMG-(\d{8})", re.IGNORECASE)
+CHART_FILENAME_DATE = re.compile(
+    r"IMG-(?P<compact>\d{8})|Screenshot_(?P<iso>\d{4}-\d{2}-\d{2})",
+    re.IGNORECASE,
+)
 
 
 class ChartImageParser(HTMLParser):
@@ -66,8 +69,10 @@ def _dated_chart_candidates(page_html, source_url, market_name="Mandi"):
         match = CHART_FILENAME_DATE.search(parsed_url.path)
         if not match:
             continue
+        date_text = match.group("compact") or match.group("iso")
+        date_format = "%Y%m%d" if match.group("compact") else "%Y-%m-%d"
         try:
-            image_date = datetime.strptime(match.group(1), "%Y%m%d").date()
+            image_date = datetime.strptime(date_text, date_format).date()
         except ValueError:
             continue
         candidates.append((image_date, absolute_url))

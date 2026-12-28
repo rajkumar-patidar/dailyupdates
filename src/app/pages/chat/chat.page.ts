@@ -3,10 +3,38 @@ import { Component, ElementRef, effect, inject, signal, viewChild } from '@angul
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { marked } from 'marked';
 import { ChatMessagePayload, ChatService } from '../../services/chat.service';
 
 interface ChatMessage extends ChatMessagePayload {
   id: number;
+}
+
+interface SpeechResult {
+  transcript: string;
+}
+
+interface SpeechRecognitionResult extends Array<SpeechResult> {
+  isFinal: boolean;
+}
+
+interface SpeechRecognitionEventLike {
+  results: ArrayLike<SpeechRecognitionResult>;
+}
+
+interface BrowserSpeechRecognition {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+}
+
+interface SpeechRecognitionConstructor {
+  new(): BrowserSpeechRecognition;
 }
 
 @Component({
@@ -19,16 +47,20 @@ export class ChatPage {
   private readonly chatService = inject(ChatService);
   private readonly conversation = viewChild<ElementRef<HTMLDivElement>>('conversation');
   private nextMessageId = 0;
+  private recognition: BrowserSpeechRecognition | null = null;
 
   readonly messages = signal<ChatMessage[]>([]);
   readonly draft = signal('');
   readonly sending = signal(false);
   readonly error = signal('');
   readonly copiedMessageId = signal<number | null>(null);
+  readonly listening = signal(false);
+  readonly voiceError = signal('');
+  readonly speakingMessageId = signal<number | null>(null);
   readonly suggestions = [
-    'How do I check today\'s mandi prices?',
-    'What should I look for when grading soybean?',
-    'Explain modal price in simple terms',
+    'What is today\'s date and current weather in Indore?',
+    'Create a research plan for a topic I am exploring',
+    'Explain the key differences between two approaches',
   ];
 
   constructor() {
@@ -71,10 +103,15 @@ export class ChatPage {
   }
 
   newChat(): void {
+    this.stopVoice();
     this.messages.set([]);
     this.draft.set('');
     this.error.set('');
     this.copiedMessageId.set(null);
+  }
+
+  renderMarkdown(content: string): string {
+    return marked.parse(content, { gfm: true, breaks: true, async: false });
   }
 
   async copyMessage(message: ChatMessage): Promise<void> {
@@ -85,6 +122,88 @@ export class ChatPage {
     } catch {
       this.error.set('Clipboard access is unavailable in this browser.');
     }
+  }
+
+  speakMessage(message: ChatMessage): void {
+    if (!('speechSynthesis' in window)) {
+      this.voiceError.set('Read aloud is not supported in this browser.');
+      return;
+    }
+    if (this.speakingMessageId() === message.id) {
+      window.speechSynthesis.cancel();
+      this.speakingMessageId.set(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(message.content);
+    utterance.lang = 'en-IN';
+    utterance.onend = () => this.speakingMessageId.set(null);
+    utterance.onerror = () => {
+      this.speakingMessageId.set(null);
+      this.voiceError.set('Could not read this response aloud.');
+    };
+    this.voiceError.set('');
+    this.speakingMessageId.set(message.id);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  toggleVoiceInput(): void {
+    if (this.listening()) {
+      this.recognition?.stop();
+      return;
+    }
+
+    const speechWindow = window as Window & {
+      SpeechRecognition?: SpeechRecognitionConstructor;
+      webkitSpeechRecognition?: SpeechRecognitionConstructor;
+    };
+    const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
+    if (!Recognition) {
+      this.voiceError.set('Voice typing is not supported in this browser. You can type instead.');
+      return;
+    }
+
+    const recognition = new Recognition();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.onresult = (event) => {
+      const transcript = event.results[event.results.length - 1]?.[0]?.transcript?.trim();
+      if (transcript) {
+        const currentDraft = this.draft().trim();
+        this.draft.set(currentDraft ? `${currentDraft} ${transcript}` : transcript);
+      }
+    };
+    recognition.onerror = (event) => {
+      this.voiceError.set(event.error === 'not-allowed'
+        ? 'Microphone permission was denied. Allow microphone access or type instead.'
+        : 'Voice typing could not start. You can type instead.');
+      this.listening.set(false);
+    };
+    recognition.onend = () => {
+      this.listening.set(false);
+      this.recognition = null;
+    };
+
+    this.voiceError.set('');
+    this.recognition = recognition;
+    this.listening.set(true);
+    try {
+      recognition.start();
+    } catch {
+      this.listening.set(false);
+      this.recognition = null;
+      this.voiceError.set('Voice typing could not start. You can type instead.');
+    }
+  }
+
+  stopVoice(): void {
+    this.recognition?.stop();
+    this.recognition = null;
+    this.listening.set(false);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    this.speakingMessageId.set(null);
   }
 
   private requestReply(): void {

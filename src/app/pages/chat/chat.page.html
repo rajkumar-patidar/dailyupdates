@@ -1,59 +1,78 @@
-<section class="chat-page" aria-label="Kisan Mitra assistant">
+<section class="chat-page" aria-label="Research assistant">
   <aside class="chat-rail">
-    <a class="rail-brand" routerLink="/updates" aria-label="Back to Daily Update"><span class="brand-symbol"><mat-icon>agriculture</mat-icon></span><span>Kisan Mitra</span></a>
-    <button mat-stroked-button class="new-chat-button" type="button" (click)="newChat()"><mat-icon>add</mat-icon> New chat</button>
-    <div class="rail-note"><mat-icon>info</mat-icon><p>Answers can be incomplete. Verify important market or farming decisions with trusted local sources.</p></div>
-    <a class="rail-back" routerLink="/mandi-dashboard"><mat-icon>arrow_back</mat-icon> Mandi rates</a>
+    <a class="rail-brand" routerLink="/updates" aria-label="Back to Daily Update"><span class="brand-symbol"><mat-icon>travel_explore</mat-icon></span><span>Research Desk</span></a>
+    <button mat-stroked-button class="new-chat-button" type="button" (click)="newChat()"><mat-icon>add</mat-icon> New research</button>
+
+    <section class="toolkit" aria-labelledby="toolkit-heading">
+      <h2 id="toolkit-heading">Research toolkit</h2>
+      <p class="toolkit-caption">Connected tools and planned integrations</p>
+      <ul class="tool-list">
+        <li><mat-icon>travel_explore</mat-icon><span>Multi-site search</span><small>Planned</small></li>
+        <li><mat-icon>library_books</mat-icon><span>Knowledge base · RAG</span><small>Planned</small></li>
+        <li class="tool-ready"><mat-icon>hub</mat-icon><span>MCP tools</span><small>Connected</small></li>
+        <li class="tool-ready"><mat-icon>partly_cloudy_day</mat-icon><span>Date · weather</span><small>Connected</small></li>
+      </ul>
+    </section>
+
   </aside>
 
   <section class="chat-main">
     <header class="chat-heading">
-      <div><p class="chat-kicker">KISAN MITRA · AI ASSISTANT</p><h1>What can I help with?</h1></div>
-      <span class="model-label"><span class="status-dot"></span> Gemini</span>
+      <div><p class="chat-kicker">RESEARCH WORKSPACE</p><h1>Research assistant</h1></div>
+      <span class="model-label">Gemini · chat</span>
     </header>
 
-    <div #conversation class="conversation" aria-live="polite" aria-label="Chat messages">
+    <div #conversation class="conversation" [class.empty-conversation]="messages().length === 0" aria-live="polite" aria-label="Chat messages">
       @if (messages().length === 0) {
         <div class="welcome-state">
-          <div class="welcome-mark"><mat-icon>forum</mat-icon></div>
-          <h2>Ask about mandi markets and farming</h2>
-          <p>Get clear explanations and practical starting points. Always verify time-sensitive information locally.</p>
-          <div class="suggestions" aria-label="Suggested questions">
-            @for (suggestion of suggestions; track suggestion) {
-              <button type="button" class="suggestion" (click)="useSuggestion(suggestion)"><span>{{ suggestion }}</span><mat-icon>north_east</mat-icon></button>
-            }
-          </div>
+          <div class="welcome-mark"><mat-icon>auto_awesome</mat-icon></div>
+          <p class="welcome-kicker">A SPACE TO THINK THINGS THROUGH</p>
+          <h2>What are you researching?</h2>
         </div>
       } @else {
         <div class="message-list">
           @for (message of messages(); track message.id) {
             <article class="message" [class.user-message]="message.role === 'user'" [class.assistant-message]="message.role === 'assistant'">
-              <span class="message-avatar"><mat-icon>{{ message.role === 'user' ? 'person' : 'agriculture' }}</mat-icon></span>
+              <span class="message-avatar"><mat-icon>{{ message.role === 'user' ? 'person' : 'auto_awesome' }}</mat-icon></span>
               <div class="message-body">
-                <div class="message-label">{{ message.role === 'user' ? 'You' : 'Kisan Mitra' }}</div>
-                <p>{{ message.content }}</p>
+                <div class="message-label">{{ message.role === 'user' ? 'You' : 'Research assistant' }}</div>
+                @if (message.role === 'assistant') {
+                  <div class="message-markdown" [innerHTML]="renderMarkdown(message.content)"></div>
+                } @else {
+                  <p>{{ message.content }}</p>
+                }
                 @if (message.role === 'assistant') {
                   <button mat-icon-button class="copy-button" type="button" (click)="copyMessage(message)" [attr.aria-label]="copiedMessageId() === message.id ? 'Copied response' : 'Copy response'" [title]="copiedMessageId() === message.id ? 'Copied' : 'Copy response'"><mat-icon>{{ copiedMessageId() === message.id ? 'check' : 'content_copy' }}</mat-icon></button>
+                  <button mat-icon-button class="copy-button" type="button" (click)="speakMessage(message)" [attr.aria-label]="speakingMessageId() === message.id ? 'Stop reading response' : 'Read response aloud'" [title]="speakingMessageId() === message.id ? 'Stop reading' : 'Read aloud'"><mat-icon>{{ speakingMessageId() === message.id ? 'stop' : 'volume_up' }}</mat-icon></button>
                 }
               </div>
             </article>
           }
           @if (sending()) {
-            <div class="typing-row" role="status"><span class="message-avatar assistant-avatar"><mat-icon>agriculture</mat-icon></span><span class="typing-dots"><i></i><i></i><i></i></span><span class="typing-label">Kisan Mitra is thinking</span></div>
+            <div class="typing-row" role="status"><span class="message-avatar assistant-avatar"><mat-icon>auto_awesome</mat-icon></span><span class="typing-dots"><i></i><i></i><i></i></span><span class="typing-label">Research assistant is thinking</span></div>
           }
         </div>
       }
     </div>
+
+    @if (messages().length === 0) {
+      <div class="suggestions" aria-label="Research starters">
+        @for (suggestion of suggestions; track suggestion) {
+          <button type="button" class="suggestion" (click)="useSuggestion(suggestion)"><span>{{ suggestion }}</span><mat-icon>arrow_outward</mat-icon></button>
+        }
+      </div>
+    }
 
     @if (error()) {
       <div class="chat-error" role="alert"><mat-icon>error_outline</mat-icon><span>{{ error() }}</span>@if (canRetry()) { <button mat-button type="button" (click)="retry()" [disabled]="sending()">Retry</button> }</div>
     }
 
     <form class="composer-wrap" (submit)="send($event)">
-      <label class="visually-hidden" for="chat-input">Message Kisan Mitra</label>
-      <textarea id="chat-input" rows="1" maxlength="4000" [value]="draft()" (input)="draft.set($any($event.target).value)" (keydown)="onComposerKeydown($event)" [disabled]="sending()" placeholder="Ask anything about mandi markets..." aria-describedby="composer-hint"></textarea>
-      <div class="composer-bottom"><span id="composer-hint">Enter to send · Shift + Enter for a new line</span><span class="composer-actions"><span class="char-count">{{ draft().length }} / 4000</span><button mat-icon-button type="submit" class="send-button" [disabled]="sending() || !draft().trim()" aria-label="Send message" title="Send message"><mat-icon>arrow_upward</mat-icon></button></span></div>
+      <label class="visually-hidden" for="chat-input">Message the research assistant</label>
+      <textarea id="chat-input" rows="1" maxlength="4000" [value]="draft()" (input)="draft.set($any($event.target).value)" (keydown)="onComposerKeydown($event)" [disabled]="sending()" placeholder="Ask a question or explore an idea..." aria-describedby="composer-hint"></textarea>
+      <div class="composer-bottom"><span id="composer-hint">Enter to send · Shift + Enter for a new line</span><span class="composer-actions"><span class="char-count">{{ draft().length }} / 4000</span><button mat-icon-button type="button" class="voice-input-button" (click)="toggleVoiceInput()" [disabled]="sending()" [attr.aria-pressed]="listening()" [attr.aria-label]="listening() ? 'Stop voice typing' : 'Start voice typing'" [title]="listening() ? 'Stop voice typing' : 'Voice typing'"><mat-icon>{{ listening() ? 'mic_off' : 'mic' }}</mat-icon></button><button mat-icon-button type="submit" class="send-button" [disabled]="sending() || !draft().trim()" aria-label="Send message" title="Send message"><mat-icon>arrow_upward</mat-icon></button></span></div>
+      @if (voiceError()) { <p class="voice-status" role="status">{{ voiceError() }}</p> }
     </form>
-    <p class="disclaimer">AI can make mistakes. Check important information with a trusted source.</p>
+    <p class="disclaimer">AI can make mistakes. Date and weather use live tools; web search and RAG are not connected yet.</p>
   </section>
 </section>

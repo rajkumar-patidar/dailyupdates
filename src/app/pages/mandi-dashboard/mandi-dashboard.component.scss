@@ -1,12 +1,6 @@
 :host { display: block; }
 
 .mandi-dashboard {
-  --canvas: #f6f8fc;
-  --ink: #202124;
-  --muted: #5f6368;
-  --line: #dadce0;
-  --green: #188038;
-  --red: #d93025;
   color: var(--ink);
   max-width: 1500px;
   margin: 0 auto;
@@ -16,63 +10,64 @@
 
 .dashboard-header, .header-actions, .update-badge, .section-heading, .toolbar { display: flex; align-items: center; }
 .dashboard-header { justify-content: space-between; gap: 24px; margin-bottom: 20px; }
-.eyebrow { margin: 0 0 8px; color: #43856e; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
+.eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
 h1 { margin: 0; color: var(--ink); font-size: 27px; font-weight: 800; line-height: 1.35; }
-h1 span { color: #60717b; font-size: 16px; font-weight: 600; }
+h1 span { color: var(--muted); font-size: 16px; font-weight: 600; }
 .subtitle { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
 .header-actions { gap: 12px; }
-.update-badge { gap: 10px; min-width: 160px; padding: 9px 13px; border: 1px solid #dfe9e3; border-radius: 9px; background: #fff; }
+.update-badge { gap: 10px; min-width: 160px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
 .update-badge > span:last-child { display: grid; gap: 3px; }
 .update-badge strong { font-size: 11px; }
 .update-badge small { color: var(--muted); font-size: 10px; }
 .live-dot { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: #27a36f; box-shadow: 0 0 0 4px #e6f4ec; }
-.refresh-button { min-height: 40px; border-color: #d7e0e5; border-radius: 8px; color: #33434d; }
+.refresh-button { min-height: 40px; border-color: var(--line); border-radius: 8px; color: var(--accent); }
 .refresh-button mat-icon { margin-right: 5px; }
-.market-tabs { margin: 0 0 14px; border-bottom: 1px solid #e6ebef; }
-.rates-section { overflow: hidden; border: 1px solid #e6ebef; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px #20344008; }
+.market-tabs { margin: 0 0 14px; border-bottom: 1px solid var(--line); }
+.rates-section { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 3px 12px #28164708; }
 .section-heading { justify-content: flex-end; min-height: 34px; padding: 6px 21px 0; }
-.result-count { color: #72808a; font-size: 11px; font-weight: 650; }
+.result-count { color: var(--muted); font-size: 11px; font-weight: 650; }
 .toolbar { gap: 12px; padding: 0 21px 9px; }
 .search-field { width: min(520px, 70%); }
 .toolbar mat-form-field { margin-bottom: -1.25em; font-size: 12px; }
-.toolbar mat-icon[matPrefix] { margin-right: 7px; color: #77868e; }
-.reset-button { margin-left: auto; color: #53636d; white-space: nowrap; }
+.toolbar mat-icon[matPrefix] { margin-right: 7px; color: var(--muted); }
+.reset-button { margin-left: auto; color: var(--accent); white-space: nowrap; }
 .reset-button mat-icon { margin-right: 3px; }
 .loading-bar { height: 3px; }
 .skeleton-list { display: grid; gap: 1px; padding: 14px 21px 21px; }
-.skeleton-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 22px; align-items: center; min-height: 57px; border-bottom: 1px solid #eef1f3; }
-.skeleton-row span { height: 13px; border-radius: 6px; background: linear-gradient(90deg, #edf1f3 20%, #f7f9fa 45%, #edf1f3 70%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+.skeleton-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 22px; align-items: center; min-height: 57px; border-bottom: 1px solid var(--line); }
+.skeleton-row span { height: 13px; border-radius: 6px; background: linear-gradient(90deg, var(--line) 20%, var(--surface) 45%, var(--line) 70%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
-.error-banner { display: flex; align-items: center; gap: 14px; margin: 14px 21px 21px; padding: 16px; border: 1px solid #f2d4d1; border-radius: 9px; background: #fff6f5; color: #9c3c39; }
+.error-banner { display: flex; align-items: center; gap: 14px; margin: 14px 21px 21px; padding: 16px; border: 1px solid var(--error-border); border-radius: 9px; background: var(--error-bg); color: var(--error-text); }
 .error-banner > mat-icon { flex: 0 0 auto; }
 .error-banner div { flex: 1; }
 .error-banner strong { font-size: 13px; }
-.error-banner p { margin: 4px 0 0; color: #805754; font-size: 11px; }
+.error-banner p { margin: 4px 0 0; color: var(--error-muted); font-size: 11px; }
 .error-banner button { white-space: nowrap; }
 .empty-state { display: grid; justify-items: center; padding: 42px 20px 48px; text-align: center; }
-.empty-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 14px; background: #f0f4f6; color: #72828c; }
+.empty-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 14px; background: var(--accent-soft); color: var(--accent); }
 .empty-state h3 { margin: 15px 0 5px; font-size: 15px; }
 .empty-state p { max-width: 390px; margin: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.table-scroll { overflow-x: auto; border-top: 1px solid #edf0f2; }
+.table-scroll { overflow-x: auto; border-top: 1px solid var(--line); }
 .rates-table { width: 100%; min-width: 1120px; }
-.rates-table th.mat-mdc-header-cell { position: sticky; top: 0; z-index: 1; background: #f6f8f9; color: #65747e; font-size: 10px; font-weight: 750; white-space: nowrap; }
-.rates-table td.mat-mdc-cell { height: 62px; border-bottom-color: #edf0f2; color: #394953; font-size: 11px; white-space: nowrap; }
-.rates-table tr.mat-mdc-row:nth-child(even) { background: #fbfcfd; }
-.rates-table tr.mat-mdc-row:hover { background: #f1f6fe; }
-.commodity-name { color: #263740; font-size: 12px; font-weight: 750; }
+.rates-table th.mat-mdc-header-cell { position: sticky; top: 0; z-index: 1; background: var(--accent-soft); color: var(--muted); font-size: 10px; font-weight: 750; white-space: nowrap; }
+.rates-table td.mat-mdc-cell { height: 62px; border-bottom-color: var(--line); color: var(--ink); font-size: 11px; white-space: nowrap; }
+.rates-table tr.mat-mdc-row { background: var(--surface); }
+.rates-table tr.mat-mdc-row:nth-child(even) { background: color-mix(in srgb, var(--accent-soft) 42%, var(--surface)); }
+.rates-table tr.mat-mdc-row:hover { background: var(--accent-soft); }
+.commodity-name { color: var(--ink); font-size: 12px; font-weight: 750; }
 .price-cell { font-weight: 650; font-variant-numeric: tabular-nums; }
-.modal-price { color: #21323b !important; font-weight: 800 !important; }
-.arrival-cell, .band-cell { color: #667780 !important; }
+.modal-price { color: var(--accent) !important; font-weight: 800 !important; }
+.arrival-cell, .band-cell { color: var(--muted) !important; }
 .change-pill { display: inline-flex; align-items: center; gap: 3px; padding: 5px 8px; border-radius: 999px; font-size: 10px; font-weight: 750; }
 .change-pill mat-icon { width: 13px; height: 13px; font-size: 13px; }
-.change-pill.positive { background: #e7f5ed; color: #147c55; }
-.change-pill.negative { background: #fff0ef; color: #bf454d; }
-.change-pill.neutral { background: #f0f2f4; color: #71808a; }
+.change-pill.positive { background: var(--positive-bg); color: var(--positive-text); }
+.change-pill.negative { background: var(--negative-bg); color: var(--negative-text); }
+.change-pill.neutral { background: var(--neutral-badge-bg); color: var(--neutral-badge-text); }
 .recommendation-badge { display: inline-block; padding: 5px 8px; border-radius: 5px; font-size: 9px; font-weight: 800; letter-spacing: .2px; }
-.recommendation-badge.strong-buy { background: #e5f4ec; color: #14764f; }
-.recommendation-badge.hold { background: #edf2f6; color: #526977; }
-.recommendation-badge.watch { background: #fff5dc; color: #946512; }
-.recommendation-badge.sell { background: #ffedeb; color: #ba4447; }
+.recommendation-badge.strong-buy { background: var(--positive-bg); color: var(--positive-text); }
+.recommendation-badge.hold { background: var(--neutral-badge-bg); color: var(--neutral-badge-text); }
+.recommendation-badge.watch { background: var(--warning-bg); color: var(--warning-text); }
+.recommendation-badge.sell { background: var(--negative-bg); color: var(--negative-text); }
 @media (max-width: 1000px) {
   .mandi-dashboard { padding-top: 28px; }
   .dashboard-header { align-items: flex-start; }
